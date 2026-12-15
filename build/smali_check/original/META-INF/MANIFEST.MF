@@ -1,0 +1,179 @@
+Manifest-Version: 1.0
+
+Name: 0
+SHA-256-Digest: vfcNpMfEwzwfYxazMqxR6qaxzJmKtOmyPa4jOqZD8ow=
+
+Name: 1
+SHA-256-Digest: 6jfi308hyN9GqmsfQmfzSwg2j0KSEnb/I37j4UVO4Bc=
+
+Name: 10
+SHA-256-Digest: 3e5dNEUTxjkJVOU2dqksv2SuWYO17vT2RXjzPJisIwA=
+
+Name: 11
+SHA-256-Digest: mU+XaKr0vvpuSKzxFGgoFQrE1dv79A+XeCWgnpeLjOY=
+
+Name: 12
+SHA-256-Digest: v7EM4Gs9N1g/rLetZ53FTOYrp/w5sPkAPmw81Lc33CM=
+
+Name: 13
+SHA-256-Digest: NxcZLe5vYHXJtO7B1mRhhwwS/xQt2dFB5tNfaztRJ34=
+
+Name: 14
+SHA-256-Digest: s88EmCFkW8xGg7/HZPYgesFmMz4SUadM+gOYC5XSPTA=
+
+Name: 15
+SHA-256-Digest: 6PKejB+7giFU3x9gOwOvQPlH1nrkPUOcXU99avTWhR4=
+
+Name: 16
+SHA-256-Digest: /E88hDEbDE5yGPODL1CG+7HQIi/mO36zKSR4YjheQ6Y=
+
+Name: 17
+SHA-256-Digest: d+ST07aV9vB7XCjjo53fIh5HvvBR88ctAk8C8Kb9yAE=
+
+Name: 18
+SHA-256-Digest: cdNdHPzMKWwH8YxU+rvXbgplnRs6x/fIt0Jst/nPfiE=
+
+Name: 19
+SHA-256-Digest: aiBGNHijVNAbAKXn0T7qtJhHfPXE6G5dQjAGZog8R0s=
+
+Name: 2
+SHA-256-Digest: 6MwWGgGi7FdXUW0MSJPcsMmo9Mk4xcs3hk8ceXbCHdg=
+
+Name: 20
+SHA-256-Digest: rtJVBhg2qRlssrThkcKiHIewzfjcT7X4Xl0ktYcJtrA=
+
+Name: 3
+SHA-256-Digest: orueAaduvNl9GySHpkl2XszXrz+yNU2gJcSGwAHnaIw=
+
+Name: 4
+SHA-256-Digest: hePz5ZiJnTx8vvjfClQvwcA13++C6B56f2gibD2VVok=
+
+Name: 4.1
+SHA-256-Digest: v+99LN4NgVF7+8vG5iYDiZ4Ut9V/LOcLcuMBvkl1iTE=
+
+Name: 5
+SHA-256-Digest: z33L0h7hW1DVLGiogqhcXPjw9UN56JUMfvuLt5gqKA0=
+
+Name: 6
+SHA-256-Digest: VkNO6AofO7bBInu2pA5nLDCvEuTFMAwXDFEGv0iQnEw=
+
+Name: 7
+SHA-256-Digest: YC2Np9z9GgZjEDlRJeDZ3Hoivmc9FVGMQwN0ZI8G4cs=
+
+Name: 7.1
+SHA-256-Digest: GZ50vo/8iVdyIehUdkwoO52k7QWAyayWVd9HRukCYYc=
+
+Name: 7.2
+SHA-256-Digest: 6GTmqXMHR5S7JXLlIa6+N44Igi6etnwhaY5gNsQsNPI=
+
+Name: 8
+SHA-256-Digest: DH6OI+zgf4VkgGDu9eAr8rgk20JJu2dmkFyWTW54dE4=
+
+Name: 9
+SHA-256-Digest: s2+0rpOBpvMo2sHj9GJn42k+f4wEKniYhBrXcWdEvdw=
+
+Name: 999
+SHA-256-Digest: GrIXnNJhwkhlER8e13KFurnhuxNsJprzcNrPJnmKGXw=
+
+Name: AndroidManifest.xml
+SHA-256-Digest: QDPUxxW5E/Ws51DSmwPff6/4XjjJcY/U9WFyEZQHrus=
+
+Name: assets/0
+SHA-256-Digest: vfcNpMfEwzwfYxazMqxR6qaxzJmKtOmyPa4jOqZD8ow=
+
+Name: assets/1
+SHA-256-Digest: 6jfi308hyN9GqmsfQmfzSwg2j0KSEnb/I37j4UVO4Bc=
+
+Name: assets/10
+SHA-256-Digest: 3e5dNEUTxjkJVOU2dqksv2SuWYO17vT2RXjzPJisIwA=
+
+Name: assets/11
+SHA-256-Digest: mU+XaKr0vvpuSKzxFGgoFQrE1dv79A+XeCWgnpeLjOY=
+
+Name: assets/12
+SHA-256-Digest: v7EM4Gs9N1g/rLetZ53FTOYrp/w5sPkAPmw81Lc33CM=
+
+Name: assets/13
+SHA-256-Digest: NxcZLe5vYHXJtO7B1mRhhwwS/xQt2dFB5tNfaztRJ34=
+
+Name: assets/14
+SHA-256-Digest: s88EmCFkW8xGg7/HZPYgesFmMz4SUadM+gOYC5XSPTA=
+
+Name: assets/15
+SHA-256-Digest: 6PKejB+7giFU3x9gOwOvQPlH1nrkPUOcXU99avTWhR4=
+
+Name: assets/16
+SHA-256-Digest: /E88hDEbDE5yGPODL1CG+7HQIi/mO36zKSR4YjheQ6Y=
+
+Name: assets/17
+SHA-256-Digest: d+ST07aV9vB7XCjjo53fIh5HvvBR88ctAk8C8Kb9yAE=
+
+Name: assets/18
+SHA-256-Digest: cdNdHPzMKWwH8YxU+rvXbgplnRs6x/fIt0Jst/nPfiE=
+
+Name: assets/19
+SHA-256-Digest: aiBGNHijVNAbAKXn0T7qtJhHfPXE6G5dQjAGZog8R0s=
+
+Name: assets/2
+SHA-256-Digest: 6MwWGgGi7FdXUW0MSJPcsMmo9Mk4xcs3hk8ceXbCHdg=
+
+Name: assets/20
+SHA-256-Digest: rtJVBhg2qRlssrThkcKiHIewzfjcT7X4Xl0ktYcJtrA=
+
+Name: assets/3
+SHA-256-Digest: orueAaduvNl9GySHpkl2XszXrz+yNU2gJcSGwAHnaIw=
+
+Name: assets/4
+SHA-256-Digest: hePz5ZiJnTx8vvjfClQvwcA13++C6B56f2gibD2VVok=
+
+Name: assets/4.1
+SHA-256-Digest: v+99LN4NgVF7+8vG5iYDiZ4Ut9V/LOcLcuMBvkl1iTE=
+
+Name: assets/5
+SHA-256-Digest: z33L0h7hW1DVLGiogqhcXPjw9UN56JUMfvuLt5gqKA0=
+
+Name: assets/6
+SHA-256-Digest: VkNO6AofO7bBInu2pA5nLDCvEuTFMAwXDFEGv0iQnEw=
+
+Name: assets/7
+SHA-256-Digest: YC2Np9z9GgZjEDlRJeDZ3Hoivmc9FVGMQwN0ZI8G4cs=
+
+Name: assets/7.1
+SHA-256-Digest: GZ50vo/8iVdyIehUdkwoO52k7QWAyayWVd9HRukCYYc=
+
+Name: assets/7.2
+SHA-256-Digest: 6GTmqXMHR5S7JXLlIa6+N44Igi6etnwhaY5gNsQsNPI=
+
+Name: assets/8
+SHA-256-Digest: DH6OI+zgf4VkgGDu9eAr8rgk20JJu2dmkFyWTW54dE4=
+
+Name: assets/9
+SHA-256-Digest: s2+0rpOBpvMo2sHj9GJn42k+f4wEKniYhBrXcWdEvdw=
+
+Name: assets/999
+SHA-256-Digest: GrIXnNJhwkhlER8e13KFurnhuxNsJprzcNrPJnmKGXw=
+
+Name: assets/dataIGP
+SHA-256-Digest: dZ7NTJykDJDLsCRMWST6HOD69r2xvpT9yFfvL7oou3A=
+
+Name: assets/icon.png
+SHA-256-Digest: NR1glWrAVpRhKPhTaYb2tDVUoC6tKXQigoF8ffkka0Q=
+
+Name: classes.dex
+SHA-256-Digest: bttRaQYdAVSPFuwHBlH4WuTQhgWLOee2qQw7fDvI++g=
+
+Name: classes2.dex
+SHA-256-Digest: 1MwQQmf7O1MLlI+Q2ctgsvNFkva5Te5rAx3WrcZdp0Y=
+
+Name: dataIGP
+SHA-256-Digest: dZ7NTJykDJDLsCRMWST6HOD69r2xvpT9yFfvL7oou3A=
+
+Name: icon.png
+SHA-256-Digest: NR1glWrAVpRhKPhTaYb2tDVUoC6tKXQigoF8ffkka0Q=
+
+Name: res/drawable/ic_launcher.png
+SHA-256-Digest: yyWXTT5iwa+zpXZnh4eb5KZaDDNETOOlYczE3GFnHAI=
+
+Name: resources.arsc
+SHA-256-Digest: EBnoc1I/VVYuoEQTO53zYYpgMAV5dD4UCvpSDfian0s=
+
