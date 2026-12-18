@@ -1,6 +1,7 @@
 package javax.microedition.lcdui;
 
 import android.graphics.Bitmap;
+import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -39,7 +40,7 @@ public abstract class Canvas extends Displayable {
     public static volatile SurfacePresenter presenter;
     public static volatile Bitmap screenBitmap;
     public static final Object renderLock = new Object();
-    public static volatile Runnable pendingGameThreadAction = null;
+    private final ConcurrentLinkedQueue<Runnable> pendingGameActions = new ConcurrentLinkedQueue<>();
 
     private Bitmap backBitmap;
     private android.graphics.Canvas frontCanvas;
@@ -74,14 +75,17 @@ public abstract class Canvas extends Displayable {
         repaintRequested = true;
     }
 
+    public void postGameAction(Runnable action) {
+        pendingGameActions.add(action);
+    }
+
     public void serviceRepaints() {
-        Runnable act = pendingGameThreadAction;
-        if (act != null) {
-            pendingGameThreadAction = null;
-            try { act.run(); } catch (Throwable t) { t.printStackTrace(); }
-        }
         boolean painted = false;
         synchronized (paintLock) {
+            Runnable action;
+            while ((action = pendingGameActions.poll()) != null) {
+                action.run();
+            }
             if (!repaintRequested) return;
             repaintRequested = false;
             if (backBitmap != null && bufferGraphics != null && frontCanvas != null) {

@@ -38,13 +38,12 @@ public class MainActivity extends Activity {
     private static final String PREFS_NAME = "JUPK_PREFS";
 
     private GameView gameView;
-    private MIDlet midlet;
+    private volatile MIDlet midlet;
     private boolean audioMuted = false;
     private int displayMode = 1; // 1 = Fullscreen Stretch, 0 = Fit Aspect (800x480)
 
-    // Jurassic Park Cheats
-    private volatile boolean godModeEnabled = false;
-    private volatile boolean cheatLoopRunning = true;
+    private boolean godModeEnabled;
+    private volatile boolean restartRequested;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -82,7 +81,11 @@ public class MainActivity extends Activity {
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
-                        finish();
+                        if (restartRequested) {
+                            recreate();
+                        } else {
+                            finish();
+                        }
                     }
                 });
             }
@@ -90,20 +93,6 @@ public class MainActivity extends Activity {
 
         gameView = new GameView(this);
         setContentView(gameView);
-
-        new Thread(new Runnable() {
-            @Override
-            public void run() {
-                while (cheatLoopRunning) {
-                    try {
-                        if (godModeEnabled) {
-                            applyActiveCheats();
-                        }
-                        Thread.sleep(120);
-                    } catch (Throwable ignored) {}
-                }
-            }
-        }, "WOTTCheatThread").start();
 
         new Thread(new Runnable() {
             @Override
@@ -124,93 +113,94 @@ public class MainActivity extends Activity {
         }, "MidletBootThread").start();
     }
 
-    private static Field findField(Class<?> cls, String name, Class<?> type) {
-        for (Field f : cls.getDeclaredFields()) {
-            if (name.equals(f.getName()) && f.getType() == type) {
-                f.setAccessible(true);
-                return f;
+    private static Field findField(Class<?> owner, String name, Class<?> type)
+            throws NoSuchFieldException {
+        // Obfuscated game classes reuse field names for different types.
+        for (Field field : owner.getDeclaredFields()) {
+            if (name.equals(field.getName()) && field.getType() == type) {
+                field.setAccessible(true);
+                return field;
             }
         }
-        return null;
+        throw new NoSuchFieldException(owner.getName() + "." + name + " (" + type.getName() + ")");
     }
 
-    private static Field findFieldByTypeName(Class<?> cls, String name, String typeName) {
-        for (Field f : cls.getDeclaredFields()) {
-            if (name.equals(f.getName()) && typeName.equals(f.getType().getName())) {
-                f.setAccessible(true);
-                return f;
-            }
+    private static boolean healPlayerToMax(Class<?> engine) throws ReflectiveOperationException {
+        Class<?> character = Class.forName("l");
+        Class<?> actor = Class.forName("e");
+        // The HUD uses the alternate player in game modes 3 and 7.
+        int mode = findField(engine, "o", int.class).getInt(null);
+        Object player = findField(engine, mode == 3 || mode == 7 ? "b" : "a", character).get(null);
+        if (player == null) {
+            return false;
         }
-        return null;
+        Field health = findField(actor, "A", int.class);
+        int maxHealth = findField(character, "K", int.class).getInt(player);
+        if (maxHealth <= 0 || health.getInt(player) <= 0) {
+            return false;
+        }
+        health.setInt(player, maxHealth);
+        return true;
     }
 
-    private void healPlayerToMax() {
+    private void applyCheat(javax.microedition.lcdui.Canvas canvas, int action) {
         try {
-            Class<?> fCls = Class.forName("f");
-            Class<?> lCls = Class.forName("l");
-            Class<?> eCls = Class.forName("e");
-            Field fPlayer = findFieldByTypeName(fCls, "a", "l");
-            if (fPlayer == null) return;
-            Object player = fPlayer.get(null);
-            if (player == null) return;
-
-            Field fMaxHp = findField(lCls, "K", int.class);
-            Field fHp = findField(eCls, "A", int.class);
-            if (fMaxHp != null && fHp != null) {
-                int maxHp = fMaxHp.getInt(player);
-                if (maxHp > 0) {
-                    fHp.setInt(player, maxHp);
+            Class<?> engine = canvas.getClass();
+            if (action == 0) {
+                Field invincible = findField(engine, "l", boolean.class);
+                boolean enable = !invincible.getBoolean(null);
+                invincible.setBoolean(null, enable);
+                if (enable) {
+                    healPlayerToMax(engine);
                 }
+                runOnUiThread(() -> godModeEnabled = enable);
+                showCheatStatus(enable ? "God Mode: AKTIF" : "God Mode: MATI");
+            } else if (action == 1) {
+                boolean healed = healPlayerToMax(engine);
+                showCheatStatus(healed ? "HP diisi penuh!" : "Isi HP tersedia saat karakter masih hidup.");
+            } else {
+                MIDlet runningGame = midlet;
+                findField(engine, "l", boolean.class).setBoolean(null, false);
+                Method stopGame = runningGame.getClass().getMethod("destroyApp", boolean.class);
+                // Recreate only after the old game loop reports that it has stopped.
+                stopGame.invoke(runningGame, true);
             }
-        } catch (Throwable ignored) {}
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            restartRequested = false;
+            Log.e(TAG, "Cheat action failed: " + action, e);
+            showCheatStatus("Cheat tidak bisa diterapkan.");
+        }
     }
 
-    private void applyActiveCheats() {
-        if (godModeEnabled) {
-            healPlayerToMax();
-        }
+    private void showCheatStatus(String message) {
+        runOnUiThread(() -> {
+            if (!isFinishing() && !isDestroyed()) {
+                Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
     public void showCheatDialog() {
-        runOnUiThread(new Runnable() {
-            @Override
-            public void run() {
-                String[] cheats = new String[]{
-                        (godModeEnabled ? "✅ " : "⬜ ") + "God Mode (HP Penuh)",
-                        "❤️ Isi HP Sekarang (100%)",
-                        "🔄 Restart Game"
-                };
-
-                AlertDialog.Builder builder = new AlertDialog.Builder(MainActivity.this, AlertDialog.THEME_DEVICE_DEFAULT_DARK);
-                builder.setTitle("⚡ CHEAT JURASSIC PARK");
-                builder.setItems(cheats, new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-                        if (which == 0) {
-                            godModeEnabled = !godModeEnabled;
-                            if (godModeEnabled) healPlayerToMax();
-                            Toast.makeText(MainActivity.this,
-                                    godModeEnabled ? "God Mode: AKTIF" : "God Mode: MATI",
-                                    Toast.LENGTH_SHORT).show();
-                        } else if (which == 1) {
-                            healPlayerToMax();
-                            Toast.makeText(MainActivity.this, "HP diisi penuh!", Toast.LENGTH_SHORT).show();
-                        } else if (which == 2) {
-                            recreate();
-                        }
-                        hideSystemUI();
-                    }
-                });
-                builder.setNegativeButton("Tutup", new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-                        dialog.dismiss();
-                        hideSystemUI();
-                    }
-                });
-                builder.show();
+        String[] cheats = {
+            (godModeEnabled ? "✅ " : "⬜ ") + "God Mode (Kebal)",
+            "❤️ Isi HP Sekarang (100%)",
+            "🔄 Restart Game"
+        };
+        AlertDialog.Builder builder = new AlertDialog.Builder(this, AlertDialog.THEME_DEVICE_DEFAULT_DARK);
+        builder.setTitle("⚡ CHEAT JURASSIC PARK");
+        builder.setItems(cheats, (dialog, action) -> {
+            javax.microedition.lcdui.Canvas canvas = javax.microedition.lcdui.Canvas.currentInstance;
+            if (canvas == null || midlet == null) {
+                showCheatStatus("Game masih dimuat.");
+            } else if (!restartRequested) {
+                restartRequested = action == 2;
+                canvas.postGameAction(() -> applyCheat(canvas, action));
             }
         });
+        builder.setNegativeButton("Tutup", null);
+        AlertDialog dialog = builder.create();
+        dialog.setOnDismissListener(closed -> hideSystemUI());
+        dialog.show();
     }
 
     public void showMenuDialog() {
@@ -298,12 +288,6 @@ public class MainActivity extends Activity {
         if (javax.microedition.lcdui.Canvas.currentInstance != null) {
             try { javax.microedition.lcdui.Canvas.currentInstance.dispatchShowNotify(); } catch (Throwable ignored) {}
         }
-    }
-
-    @Override
-    protected void onDestroy() {
-        super.onDestroy();
-        cheatLoopRunning = false;
     }
 
     @Override
